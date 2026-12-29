@@ -3,6 +3,7 @@ import { Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextIn
 import { StatusBar } from 'expo-status-bar';
 import { FileText, Search, ShieldCheck, Trash2 } from 'lucide-react-native';
 import { parseExtractedDocumentText } from './core/ocrParser.ts';
+import { TnebEstimatorCard } from './components/TnebEstimatorCard.tsx';
 import type { VaultDocumentRecord } from './core/types.ts';
 
 const SAMPLE_OCR_SNIPPET =
@@ -95,6 +96,8 @@ export default function App() {
             style={{ flex: 1, fontSize: 13.5 }}
           />
         </View>
+
+        <TnebEstimatorCard lang={lang} />
 
         {filtered.map((item) => (
           <View key={item.id} style={styles.card}>
