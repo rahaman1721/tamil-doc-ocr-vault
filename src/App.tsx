@@ -3,7 +3,10 @@ import { Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextIn
 import { StatusBar } from 'expo-status-bar';
 import { FileText, Search, ShieldCheck, Trash2 } from 'lucide-react-native';
 import { parseExtractedDocumentText } from './core/ocrParser.ts';
+import { searchRankedVaultDocuments } from './core/vaultSearchRanker.ts';
+import { verifyZeroPiiLeakBeforeExport } from './core/vaultExportGuard.ts';
 import { TnebEstimatorCard } from './components/TnebEstimatorCard.tsx';
+import { DueReminderBadge, ExportSafetyBanner } from './components/VaultSafetyWidgets.tsx';
 import type { VaultDocumentRecord } from './core/types.ts';
 
 const SAMPLE_OCR_SNIPPET =
@@ -34,12 +37,8 @@ export default function App() {
     setDocs((prev) => [item, ...prev]);
   };
 
-  const filtered = docs.filter(
-    (d) =>
-      !searchQuery.trim() ||
-      d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      d.maskedText.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  const filtered = useMemo(() => searchRankedVaultDocuments(docs, searchQuery), [docs, searchQuery]);
+  const exportCheck = useMemo(() => verifyZeroPiiLeakBeforeExport(docs), [docs]);
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -99,6 +98,12 @@ export default function App() {
 
         <TnebEstimatorCard lang={lang} />
 
+        <ExportSafetyBanner
+          docs={docs}
+          safeToExport={exportCheck.safeToExport}
+          reason={exportCheck.reason}
+        />
+
         {filtered.map((item) => (
           <View key={item.id} style={styles.card}>
             <View style={styles.rowBetween}>
@@ -113,6 +118,7 @@ export default function App() {
             <Text style={{ fontSize: 12, color: '#0D9488', fontWeight: '700', marginTop: 4 }}>
               {item.category} {item.amountInr ? `• ₹${item.amountInr}` : ''} {item.dueDateIso ? `• Due ${item.dueDateIso}` : ''}
             </Text>
+            <DueReminderBadge dueDateIso={item.dueDateIso} lang={lang} />
             <Text style={{ fontSize: 12.5, color: '#475569', marginTop: 6 }}>{item.maskedText}</Text>
           </View>
         ))}
