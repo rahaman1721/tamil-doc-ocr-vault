@@ -3,9 +3,9 @@
 > **100% Offline-First Bilingual (Tamil & English) Utility & Document Vault for Bills, Tax Receipts & Civic Acknowledgements (`Expo SDK 58 + React Native 0.88 + Strict TypeScript`)**
 
 ## Features
-- **Bilingual Tamil/English OCR Parser (`src/core/ocrParser.ts`):** Extracts consumer numbers (`TNEB` / `TNPDCL`), municipal receipt IDs (`Madurai Corporation`), INR totals, and due dates cleanly.
-- **Automatic PII Redaction (`src/core/piiRedactor.ts`):** Masks full Aadhaar, PAN, and `+91` mobile numbers before storing previews or generating JSON backups.
-- **Offline-First Search & Category Vault (`src/core/vaultStore.ts`):** Fast local search by receipt ID, consumer ID, or Tamil/English keywords.
+- **Bilingual Tamil/English & Utility Parsers (`src/core/ocrParser.ts`, `propertyTaxParser.ts`, `metroWaterParser.ts`):** Extracts consumer numbers (`TNEB` / `TNPDCL`), Madurai property tax assessments, TWAD/CMWSSB water connections, INR totals, and due dates cleanly.
+- **Automatic PII Redaction & Export Guard (`src/core/piiRedactor.ts`, `vaultExportGuard.ts`, `backupChecksum.ts`):** Masks full Aadhaar, PAN, and `+91` mobile numbers before storage, verifies zero PII leaks before export, and signs SHA-256 backups (`14/14` tests across 11 suites).
+- **Offline Ranked Search, Due Reminders & TNEB Slab Estimator (`src/core/vaultSearchRanker.ts`, `dueDateReminder.ts`, `tnebTariff.ts`):** Fast bilingual Tanglish search, due-date urgency chips, and offline domestic 100-unit subsidy calculations.
 
 ## Quick Start
 
