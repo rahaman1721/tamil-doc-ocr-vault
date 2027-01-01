@@ -6,6 +6,7 @@ import { parseExtractedDocumentText } from './core/ocrParser.ts';
 import { searchRankedVaultDocuments } from './core/vaultSearchRanker.ts';
 import { verifyZeroPiiLeakBeforeExport } from './core/vaultExportGuard.ts';
 import { TnebEstimatorCard } from './components/TnebEstimatorCard.tsx';
+import { VaultSpendInsightsCard } from './components/VaultSpendInsightsCard.tsx';
 import { DueReminderBadge, ExportSafetyBanner } from './components/VaultSafetyWidgets.tsx';
 import type { VaultDocumentRecord } from './core/types.ts';
 
@@ -97,6 +98,7 @@ export default function App() {
         </View>
 
         <TnebEstimatorCard lang={lang} />
+        <VaultSpendInsightsCard docs={docs} lang={lang} />
 
         <ExportSafetyBanner
           docs={docs}
